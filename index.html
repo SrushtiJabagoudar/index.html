@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Srushti Jabagoudar, a second-year B.E. Artificial Intelligence and Data Science student.">
+  <title>Srushti Jabagoudar | AI &amp; Data Science Student</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-2: #18233b;
+      --text: #eef3ff;
+      --muted: #aab6d0;
+      --accent: #79d7ff;
+      --accent-2: #a78bfa;
+      --line: rgba(255,255,255,.11);
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(121,215,255,.12), transparent 28rem),
+        radial-gradient(circle at 10% 35%, rgba(167,139,250,.10), transparent 30rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,16,32,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .2px; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    nav a { color: var(--muted); font-size: .94rem; text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 100px 0 82px; display: grid; grid-template-columns: 1.4fr .8fr; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.2rem); line-height: 1.05; letter-spacing: -2px; margin: 14px 0 18px; }
+    h1 .highlight { color: var(--accent); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); }
+    .button.primary { background: linear-gradient(110deg, var(--accent), #b6eaff); color: #07111f; border: 0; }
+    .button.secondary { color: var(--text); background: rgba(255,255,255,.04); }
+    .profile-card { padding: 30px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, rgba(24,35,59,.95), rgba(18,26,46,.88)); box-shadow: var(--shadow); }
+    .avatar { width: 104px; height: 104px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #091120; font-size: 2.3rem; font-weight: 900; margin-bottom: 20px; }
+    .profile-card h2 { margin: 0 0 5px; font-size: 1.4rem; }
+    .profile-card p { color: var(--muted); margin: 0; }
+    .mini-line { height: 1px; background: var(--line); margin: 22px 0; }
+    .quick-fact { display: flex; justify-content: space-between; gap: 16px; margin: 10px 0; font-size: .93rem; }
+    .quick-fact span:first-child { color: var(--muted); }
+    section { padding: 66px 0; }
+    .section-heading { margin-bottom: 28px; }
+    .section-heading .eyebrow { margin-bottom: 6px; display: block; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin: 0; letter-spacing: -.7px; }
+    .section-intro { color: var(--muted); max-width: 720px; margin: 12px 0 0; }
+    .panel, .project, .skill-group { background: rgba(18,26,46,.82); border: 1px solid var(--line); border-radius: 20px; padding: 25px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .tag { border: 1px solid rgba(121,215,255,.25); color: #ccefff; background: rgba(121,215,255,.08); padding: 7px 12px; border-radius: 999px; font-size: .88rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-group h3, .project h3 { margin: 0 0 9px; }
+    .skill-group p, .project p { color: var(--muted); margin: 0; }
+    .project-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .status { color: #d9d0ff; background: rgba(167,139,250,.12); border: 1px solid rgba(167,139,250,.28); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+    .project ul { color: var(--muted); padding-left: 20px; margin-bottom: 0; }
+    .contact-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; padding: 30px; border-radius: 22px; border: 1px solid rgba(121,215,255,.24); background: linear-gradient(120deg, rgba(121,215,255,.10), rgba(167,139,250,.10)); }
+    .contact-box p { color: var(--muted); margin: 8px 0 0; }
+    .email { color: var(--accent); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+    @media (max-width: 760px) {
+      .nav { padding: 14px 0; align-items: flex-start; flex-direction: column; }
+      nav { gap: 13px; }
+      .hero { padding: 68px 0 48px; grid-template-columns: 1fr; gap: 28px; }
+      .about-grid, .skills-grid { grid-template-columns: 1fr; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">Srushti<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Welcome to my portfolio</div>
+        <h1>Hi, I'm <span class="highlight">Srushti Jabagoudar</span>.</h1>
+        <p>
+          I am a second-year B.E. student in Artificial Intelligence and Data Science.
+          I am building my foundation in programming and web development, and I enjoy
+          exploring how technology can solve everyday problems.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore my project</a>
+          <a class="button secondary" href="mailto:srushtijabagoudar2007@gmail.com">Contact me</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Profile summary">
+        <div class="avatar" aria-hidden="true">SJ</div>
+        <h2>Srushti Jabagoudar</h2>
+        <p>B.E. · Artificial Intelligence &amp; Data Science</p>
+        <div class="mini-line"></div>
+        <div class="quick-fact"><span>Year</span><strong>Second Year</strong></div>
+        <div class="quick-fact"><span>Branch</span><strong>AI &amp; DS</strong></div>
+        <div class="quick-fact"><span>Focus</span><strong>Learning &amp; Building</strong></div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A little about me</span>
+          <h2>Curious mind. Growing skills.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I am an enthusiastic engineering student interested in Artificial Intelligence,
+              Data Science and software development. I believe in learning step by step,
+              practising consistently and turning ideas into useful projects. I am currently
+              strengthening my programming skills while exploring the world of technology.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>What I'm working towards</h3>
+            <div class="tag-list">
+              <span class="tag">Programming fundamentals</span>
+              <span class="tag">Web development</span>
+              <span class="tag">AI &amp; Data Science</span>
+              <span class="tag">Project building</span>
+              <span class="tag">Continuous learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">My learning journey</span>
+          <h2>Skills &amp; interests</h2>
+          <p class="section-intro">These are the areas I am currently learning and developing. I will update this section as I gain experience.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-group">
+            <h3>Programming</h3>
+            <p>Python and C programming fundamentals.</p>
+          </article>
+          <article class="skill-group">
+            <h3>Web development</h3>
+            <p>HTML, CSS and responsive website basics.</p>
+          </article>
+          <article class="skill-group">
+            <h3>Tools &amp; interests</h3>
+            <p>Git, GitHub, Artificial Intelligence and Data Science.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Things I want to build</span>
+          <h2>Featured project</h2>
+          <p class="section-intro">A project idea in my learning portfolio.</p>
+        </div>
+        <article class="project">
+          <div class="project-top">
+            <h3>Place Care Reminder System</h3>
+            <span class="status">Project idea</span>
+          </div>
+          <p>
+            A reminder-system concept designed to help users remember important tasks
+            associated with specific places. For example, it could remind a user to pick
+            up an item when they reach a selected location.
+          </p>
+          <ul>
+            <li>Goal: make everyday reminders more useful and location-aware.</li>
+            <li>Possible features: place-based reminders, task notes and notification alerts.</li>
+            <li>Future scope: explore location services and a simple, accessible interface.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="eyebrow">Let's connect</span>
+            <h2>Have an idea or opportunity?</h2>
+            <p>Feel free to reach out. I would be happy to connect and learn.</p>
+          </div>
+          <a class="email" href="mailto:srushtijabagoudar2007@gmail.com">srushtijabagoudar2007@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Srushti Jabagoudar · Personal Portfolio</div>
+  </footer>
+</body>
+</html>
